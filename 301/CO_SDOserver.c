@@ -997,8 +997,8 @@ CO_SDOserver_process(CO_SDOserver_t* SDO, bool_t NMTisPreOrOperational, uint32_t
                             SDO->bufOffsetRd -= cntFailed;
                             SDO->sizeTran -= cntFailed;
                         } else if (SDO->CANrxData[1] > SDO->block_seqno) {
-                            /* something strange from server, break transmission */
-                            abortCode = CO_SDO_AB_CMD;
+                            /* ackseq beyond what was sent: invalid sequence number */
+                            abortCode = CO_SDO_AB_SEQ_NUM;
                             SDO->state = CO_SDO_ST_ABORT;
                             break;
                         }
