@@ -56,8 +56,9 @@ CO_SDO_receive(void* object, void* msg) {
     /* ignore frames with wrong length */
     if (DLC == 8U) {
         if (data[0] == 0x80U) {
-            /* abort from client, just make idle */
+            /* abort from client, just make idle and discard pending message */
             SDO->state = CO_SDO_ST_IDLE;
+            CO_FLAG_CLEAR(SDO->CANrxNew);
         } else if (CO_FLAG_READ(SDO->CANrxNew)) {
             /* ignore frame if previous frame was not processed yet */
         }
