@@ -22,5 +22,22 @@
       "+<extra/*.c>",
       "+<storage/CO_storage.c>"
     ]
+  },
+  "export": {
+    "include": [
+      "CANopen.c",
+      "CANopen.h",
+      "301",
+      "303",
+      "304",
+      "305",
+      "309",
+      "extra",
+      "storage/CO_storage.c",
+      "storage/CO_storage.h",
+      "LICENSE",
+      "README.md",
+      "library.json"
+    ]
   }
 }
