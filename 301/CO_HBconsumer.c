@@ -417,7 +417,10 @@ CO_HBconsumer_process(CO_HBconsumer_t* HBcons, bool_t NMTisPreOrOperational, uin
         }
         allMonitoredActiveCurrent = false;
         allMonitoredOperationalCurrent = false;
-    } else { /* MISRA C 2004 14.10 */
+    } else {
+        /* Not (pre)operational: monitored nodes stay unknown, so they are not active or operational */
+        allMonitoredActiveCurrent = false;
+        allMonitoredOperationalCurrent = false;
     }
 
     /* Clear emergencies when all monitored nodes becomes active.
