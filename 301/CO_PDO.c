@@ -926,6 +926,14 @@ CO_RPDO_process(CO_RPDO_t* RPDO,
             RPDO->timeoutTimer = 0;
 #endif
         }
+#if ((CO_CONFIG_PDO)&CO_CONFIG_RPDO_TIMERS_ENABLE) != 0
+        else if ((timeoutState != NULL) && (RPDO->timeoutTime_us > 0U)
+                 && (RPDO->timeoutTimer >= RPDO->timeoutTime_us)) {
+            /* Synchronous RPDO between two SYNC messages. It stays timed out until a new RPDO is processed. */
+            *timeoutState = true;
+        } else { /* MISRA C 2004 14.10 */
+        }
+#endif
 #else
         CO_FLAG_CLEAR(RPDO->CANrxNew[0]);
 #if ((CO_CONFIG_PDO)&CO_CONFIG_RPDO_TIMERS_ENABLE) != 0
