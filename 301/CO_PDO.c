@@ -895,12 +895,12 @@ CO_RPDO_process(CO_RPDO_t* RPDO,
             } else if ((RPDO->timeoutTimer > 0U) && (RPDO->timeoutTimer < RPDO->timeoutTime_us)) {
                 RPDO->timeoutTimer += timeDifference_us;
 
-                if (RPDO->timeoutTimer > RPDO->timeoutTime_us) {
+                if (RPDO->timeoutTimer >= RPDO->timeoutTime_us) {
                     CO_errorReport(PDO->em, CO_EM_RPDO_TIME_OUT, CO_EMC_RPDO_TIMEOUT, RPDO->timeoutTimer);
                 }
             } else { /* MISRA C 2004 14.10 */
             }
-            if ((timeoutState != NULL) && RPDO->timeoutTimer > RPDO->timeoutTime_us) {
+            if ((timeoutState != NULL) && RPDO->timeoutTimer >= RPDO->timeoutTime_us) {
                 /* This output variable indicates that the RPDO has timed out. It can be used across all
                 * RPDOs to determine if any have timed out. If it remains false, CO_errorReset can be called. */
                 *timeoutState = true;
