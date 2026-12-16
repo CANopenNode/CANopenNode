@@ -421,6 +421,10 @@ CO_HBconsumer_process(CO_HBconsumer_t* HBcons, bool_t NMTisPreOrOperational, uin
         /* Not (pre)operational: monitored nodes stay unknown, so they are not active or operational */
         allMonitoredActiveCurrent = false;
         allMonitoredOperationalCurrent = false;
+        /* Nodes are not monitored here, so clear the heartbeat consumer emergencies. A latched
+         * emergency would block an NMT start command in stopped state (see CO_NMT_control_t). */
+        CO_errorReset(HBcons->em, CO_EM_HEARTBEAT_CONSUMER, 0);
+        CO_errorReset(HBcons->em, CO_EM_HB_CONSUMER_REMOTE_RESET, 0);
     }
 
     /* Clear emergencies when all monitored nodes becomes active.
