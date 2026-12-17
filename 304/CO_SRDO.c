@@ -455,13 +455,15 @@ CO_SRDO_config(CO_SRDO_t* SRDO, uint8_t SRDO_Index, CO_SRDOGuard_t* SRDOGuard, u
             err = ERR_INFO(0x1301UL + SRDO_Index, 6, 1);
         } else if (OD_get_u8(SRDO->OD_mappingParam_entry, 0, &mappedObjectsCount, true) != ODR_OK) {
             err = ERR_INFO(0x1381UL + SRDO_Index, 0, 1);
-        } else {
+        } else if (mappedObjectsCount <= CO_SRDO_MAX_MAPPED_ENTRIES) {
             for (uint8_t i = 0; i < mappedObjectsCount; i++) {
                 if (OD_get_u32(SRDO->OD_mappingParam_entry, i + 1U, &mapping[i], true) != ODR_OK) {
                     err = ERR_INFO(0x1381UL + SRDO_Index, i + 1UL, 1);
                     break;
                 }
             }
+        } else {
+            /* MISRA C 2004 14.10; count > CO_SRDO_MAX_MAPPED_ENTRIES is rejected below if configurationInProgress */
         }
 
         /* if OD contains default COB_IDs, add node-id */
