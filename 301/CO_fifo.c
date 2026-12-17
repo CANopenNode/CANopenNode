@@ -514,7 +514,7 @@ CO_fifo_readU642a(CO_fifo_t* fifo, char* buf, size_t count, bool_t end) {
         return 0;
     }
 
-    if ((CO_fifo_getOccupied(fifo) == sizeof(n)) && (count >= 20U)) {
+    if ((CO_fifo_getOccupied(fifo) == sizeof(n)) && (count >= 21U)) {
         (void)CO_fifo_read(fifo, (uint8_t*)&n, sizeof(n), NULL);
         return (size_t)sprintf(buf, "%" PRIu64, CO_SWAP_64(n));
     } else {
