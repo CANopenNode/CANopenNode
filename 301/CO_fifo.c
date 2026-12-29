@@ -1098,7 +1098,7 @@ CO_fifo_cpyTok2R64(CO_fifo_t* dest, CO_fifo_t* src, uint8_t* status) {
         st |= CO_fifo_st_errTok;
     } else {
         char* sRet;
-        float64_t f64 = strtof(buf, &sRet);
+        float64_t f64 = strtod(buf, &sRet);
         if (sRet != strchr(buf, (int32_t)('\0'))) {
             st |= CO_fifo_st_errVal;
         } else {
