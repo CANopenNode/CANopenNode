@@ -1158,7 +1158,7 @@ CO_fifo_cpyTok2Hex(CO_fifo_t* dest, CO_fifo_t* src, uint8_t* status) {
         if (step == 6U) {
             /* command is inside comment, waiting for command delimiter */
             bool_t insideComment = true;
-            if (CO_fifo_trimSpaces(src, &insideComment) || (c == DELIM_COMMAND)) {
+            if ((c == DELIM_COMMAND) || CO_fifo_trimSpaces(src, &insideComment)) {
                 st |= CO_fifo_st_closed;
                 finished = true;
             }
@@ -1203,7 +1203,7 @@ CO_fifo_cpyTok2Hex(CO_fifo_t* dest, CO_fifo_t* src, uint8_t* status) {
                 step = 0;
             }
             bool_t insideComment = false;
-            if (CO_fifo_trimSpaces(src, &insideComment) || (c == DELIM_COMMAND)) {
+            if ((c == DELIM_COMMAND) || CO_fifo_trimSpaces(src, &insideComment)) {
                 /* newline found, finish */
                 st |= CO_fifo_st_closed;
                 finished = true;
@@ -1286,7 +1286,7 @@ CO_fifo_cpyTok2Vs(CO_fifo_t* dest, CO_fifo_t* src, uint8_t* status) {
                 } else if ((isgraph((int)c) == 0) && (step == 2U)) {
                     /* end of single word string */
                     bool_t insideComment = false;
-                    if (CO_fifo_trimSpaces(src, &insideComment) || (c == DELIM_COMMAND)) {
+                    if ((c == DELIM_COMMAND) || CO_fifo_trimSpaces(src, &insideComment)) {
                         st |= CO_fifo_st_closed;
                         finished = true;
                     } else {
@@ -1318,7 +1318,7 @@ CO_fifo_cpyTok2Vs(CO_fifo_t* dest, CO_fifo_t* src, uint8_t* status) {
                         if (isgraph((int)c) == 0) {
                             /* end of quoted string */
                             bool_t insideComment = false;
-                            if (CO_fifo_trimSpaces(src, &insideComment) || (c == DELIM_COMMAND)) {
+                            if ((c == DELIM_COMMAND) || CO_fifo_trimSpaces(src, &insideComment)) {
                                 st |= CO_fifo_st_closed;
                                 finished = true;
                             } else {
@@ -1334,7 +1334,7 @@ CO_fifo_cpyTok2Vs(CO_fifo_t* dest, CO_fifo_t* src, uint8_t* status) {
 
             case 5: { /* String token is finished, waiting for command delimiter */
                 bool_t insideComment = false;
-                if (CO_fifo_trimSpaces(src, &insideComment) || (c == DELIM_COMMAND)) {
+                if ((c == DELIM_COMMAND) || CO_fifo_trimSpaces(src, &insideComment)) {
                     st |= CO_fifo_st_closed;
                     finished = true;
                 } else if (insideComment) {
@@ -1351,7 +1351,7 @@ CO_fifo_cpyTok2Vs(CO_fifo_t* dest, CO_fifo_t* src, uint8_t* status) {
             }
             case 6: { /* String token is finished, waiting for command delimiter */
                 bool_t insideComment = true;
-                if (CO_fifo_trimSpaces(src, &insideComment) || (c == DELIM_COMMAND)) {
+                if ((c == DELIM_COMMAND) || CO_fifo_trimSpaces(src, &insideComment)) {
                     st |= CO_fifo_st_closed;
                     finished = true;
                 }
@@ -1418,7 +1418,7 @@ CO_fifo_cpyTok2B64(CO_fifo_t* dest, CO_fifo_t* src, uint8_t* status) {
         if (step >= 5U) {
             /* String token is finished, waiting for command delimiter */
             bool_t insideComment = step > 5U;
-            if (CO_fifo_trimSpaces(src, &insideComment) || (c == DELIM_COMMAND)) {
+            if ((c == DELIM_COMMAND) || CO_fifo_trimSpaces(src, &insideComment)) {
                 st |= CO_fifo_st_closed;
                 finished = true;
             } else if (insideComment) {
@@ -1456,7 +1456,7 @@ CO_fifo_cpyTok2B64(CO_fifo_t* dest, CO_fifo_t* src, uint8_t* status) {
             }
 
             bool_t insideComment = false;
-            if (CO_fifo_trimSpaces(src, &insideComment) || (c == DELIM_COMMAND)) {
+            if ((c == DELIM_COMMAND) || CO_fifo_trimSpaces(src, &insideComment)) {
                 st |= CO_fifo_st_closed;
                 finished = true;
             } else {
