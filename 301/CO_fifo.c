@@ -25,6 +25,7 @@
 #if ((CO_CONFIG_FIFO)&CO_CONFIG_FIFO_ENABLE) != 0
 
 #include <ctype.h>
+#include <errno.h>
 #include <stdlib.h>
 #include "crc16-ccitt.h"
 
@@ -837,11 +838,13 @@ CO_fifo_cpyTok2U8(CO_fifo_t* dest, CO_fifo_t* src, uint8_t* status) {
         st |= CO_fifo_st_errTok;
     } else {
         char* sRet;
-        uint32_t u32 = strtoul(buf, &sRet, 0);
-        if ((sRet != strchr(buf, (int32_t)('\0'))) || (u32 > (uint32_t)UINT8_MAX)) {
+        errno = 0;
+        unsigned long ul = strtoul(buf, &sRet, 0);
+        if ((errno != 0) || (buf[0] == '-') || (sRet != strchr(buf, (int32_t)('\0')))
+            || (ul > (unsigned long)UINT8_MAX)) {
             st |= CO_fifo_st_errVal;
         } else {
-            uint8_t num = (uint8_t)u32;
+            uint8_t num = (uint8_t)ul;
             nWr = CO_fifo_write(dest, &num, sizeof(num), NULL);
             if (nWr != sizeof(num)) {
                 st |= CO_fifo_st_errBuf;
@@ -866,11 +869,13 @@ CO_fifo_cpyTok2U16(CO_fifo_t* dest, CO_fifo_t* src, uint8_t* status) {
         st |= CO_fifo_st_errTok;
     } else {
         char* sRet;
-        uint32_t u32 = strtoul(buf, &sRet, 0);
-        if ((sRet != strchr(buf, (int32_t)('\0'))) || (u32 > (uint32_t)UINT16_MAX)) {
+        errno = 0;
+        unsigned long ul = strtoul(buf, &sRet, 0);
+        if ((errno != 0) || (buf[0] == '-') || (sRet != strchr(buf, (int32_t)('\0')))
+            || (ul > (unsigned long)UINT16_MAX)) {
             st |= CO_fifo_st_errVal;
         } else {
-            uint16_t num = CO_SWAP_16((uint16_t)u32);
+            uint16_t num = CO_SWAP_16((uint16_t)ul);
             nWr = CO_fifo_write(dest, (uint8_t*)&num, sizeof(num), NULL);
             if (nWr != sizeof(num)) {
                 st |= CO_fifo_st_errBuf;
@@ -895,11 +900,13 @@ CO_fifo_cpyTok2U32(CO_fifo_t* dest, CO_fifo_t* src, uint8_t* status) {
         st |= CO_fifo_st_errTok;
     } else {
         char* sRet;
-        uint32_t u32 = strtoul(buf, &sRet, 0);
-        if (sRet != strchr(buf, (int32_t)('\0'))) {
+        errno = 0;
+        unsigned long ul = strtoul(buf, &sRet, 0);
+        if ((errno != 0) || (buf[0] == '-') || (sRet != strchr(buf, (int32_t)('\0')))
+            || (ul > (unsigned long)UINT32_MAX)) {
             st |= CO_fifo_st_errVal;
         } else {
-            uint32_t num = CO_SWAP_32(u32);
+            uint32_t num = CO_SWAP_32((uint32_t)ul);
             nWr = CO_fifo_write(dest, (uint8_t*)&num, sizeof(num), NULL);
             if (nWr != sizeof(num)) {
                 st |= CO_fifo_st_errBuf;
@@ -924,11 +931,13 @@ CO_fifo_cpyTok2U64(CO_fifo_t* dest, CO_fifo_t* src, uint8_t* status) {
         st |= CO_fifo_st_errTok;
     } else {
         char* sRet;
-        uint64_t u64 = strtoull(buf, &sRet, 0);
-        if (sRet != strchr(buf, (int32_t)('\0'))) {
+        errno = 0;
+        unsigned long long ull = strtoull(buf, &sRet, 0);
+        if ((errno != 0) || (buf[0] == '-') || (sRet != strchr(buf, (int32_t)('\0')))
+            || (ull > (unsigned long long)UINT64_MAX)) {
             st |= CO_fifo_st_errVal;
         } else {
-            uint64_t num = CO_SWAP_64(u64);
+            uint64_t num = CO_SWAP_64((uint64_t)ull);
             nWr = CO_fifo_write(dest, (uint8_t*)&num, sizeof(num), NULL);
             if (nWr != sizeof(num)) {
                 st |= CO_fifo_st_errBuf;
@@ -953,11 +962,13 @@ CO_fifo_cpyTok2I8(CO_fifo_t* dest, CO_fifo_t* src, uint8_t* status) {
         st |= CO_fifo_st_errTok;
     } else {
         char* sRet;
-        int32_t i32 = strtol(buf, &sRet, 0);
-        if ((sRet != strchr(buf, (int32_t)('\0'))) || (i32 < INT8_MIN) || (i32 > INT8_MAX)) {
+        errno = 0;
+        long l = strtol(buf, &sRet, 0);
+        if ((errno != 0) || (sRet != strchr(buf, (int32_t)('\0'))) || (l < (long)INT8_MIN)
+            || (l > (long)INT8_MAX)) {
             st |= CO_fifo_st_errVal;
         } else {
-            int8_t num = (int8_t)i32;
+            int8_t num = (int8_t)l;
             nWr = CO_fifo_write(dest, (uint8_t*)&num, sizeof(num), NULL);
             if (nWr != sizeof(num)) {
                 st |= CO_fifo_st_errBuf;
@@ -982,11 +993,13 @@ CO_fifo_cpyTok2I16(CO_fifo_t* dest, CO_fifo_t* src, uint8_t* status) {
         st |= CO_fifo_st_errTok;
     } else {
         char* sRet;
-        int32_t i32 = strtol(buf, &sRet, 0);
-        if ((sRet != strchr(buf, (int32_t)('\0'))) || (i32 < INT16_MIN) || (i32 > INT16_MAX)) {
+        errno = 0;
+        long l = strtol(buf, &sRet, 0);
+        if ((errno != 0) || (sRet != strchr(buf, (int32_t)('\0'))) || (l < (long)INT16_MIN)
+            || (l > (long)INT16_MAX)) {
             st |= CO_fifo_st_errVal;
         } else {
-            int16_t num = CO_SWAP_16((int16_t)i32);
+            int16_t num = CO_SWAP_16((int16_t)l);
             nWr = CO_fifo_write(dest, (uint8_t*)&num, sizeof(num), NULL);
             if (nWr != sizeof(num)) {
                 st |= CO_fifo_st_errBuf;
@@ -1011,11 +1024,13 @@ CO_fifo_cpyTok2I32(CO_fifo_t* dest, CO_fifo_t* src, uint8_t* status) {
         st |= CO_fifo_st_errTok;
     } else {
         char* sRet;
-        int32_t i32 = strtol(buf, &sRet, 0);
-        if (sRet != strchr(buf, (int32_t)('\0'))) {
+        errno = 0;
+        long l = strtol(buf, &sRet, 0);
+        if ((errno != 0) || (sRet != strchr(buf, (int32_t)('\0'))) || (l < (long)INT32_MIN)
+            || (l > (long)INT32_MAX)) {
             st |= CO_fifo_st_errVal;
         } else {
-            int32_t num = CO_SWAP_32(i32);
+            int32_t num = CO_SWAP_32((int32_t)l);
             nWr = CO_fifo_write(dest, (uint8_t*)&num, sizeof(num), NULL);
             if (nWr != sizeof(num)) {
                 st |= CO_fifo_st_errBuf;
@@ -1040,11 +1055,13 @@ CO_fifo_cpyTok2I64(CO_fifo_t* dest, CO_fifo_t* src, uint8_t* status) {
         st |= CO_fifo_st_errTok;
     } else {
         char* sRet;
-        int64_t i64 = strtoll(buf, &sRet, 0);
-        if (sRet != strchr(buf, (int32_t)('\0'))) {
+        errno = 0;
+        long long ll = strtoll(buf, &sRet, 0);
+        if ((errno != 0) || (sRet != strchr(buf, (int32_t)('\0'))) || (ll < (long long)INT64_MIN)
+            || (ll > (long long)INT64_MAX)) {
             st |= CO_fifo_st_errVal;
         } else {
-            int64_t num = CO_SWAP_64(i64);
+            int64_t num = CO_SWAP_64((int64_t)ll);
             nWr = CO_fifo_write(dest, (uint8_t*)&num, sizeof(num), NULL);
             if (nWr != sizeof(num)) {
                 st |= CO_fifo_st_errBuf;
